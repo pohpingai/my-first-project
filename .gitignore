@@ -1,0 +1,8 @@
+# Ignore everything by default
+*
+
+# Track only our project files
+!.gitignore
+!hello.txt
+!index.html
+!mycard.html

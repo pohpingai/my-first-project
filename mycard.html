@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ping's Card</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-from: #1a1a2e;
+      --bg-mid:  #16213e;
+      --bg-to:   #0f3460;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --card-border: rgba(255, 255, 255, 0.15);
+      --card-color: #f0f0f0;
+      --handle-color: #a0a0c0;
+      --bio-color: #c8c8e0;
+      --tag-bg: rgba(255, 255, 255, 0.1);
+      --tag-border: rgba(255, 255, 255, 0.2);
+      --tag-color: #d0d0f0;
+      --surprise-bg: rgba(255, 255, 255, 0.08);
+    }
+
+    body.light {
+      --bg-from: #f0f4ff;
+      --bg-mid:  #dde8ff;
+      --bg-to:   #c2d4ff;
+      --card-bg: rgba(255, 255, 255, 0.75);
+      --card-border: rgba(0, 0, 0, 0.1);
+      --card-color: #1a1a2e;
+      --handle-color: #5566aa;
+      --bio-color: #334466;
+      --tag-bg: rgba(0, 0, 0, 0.06);
+      --tag-border: rgba(0, 0, 0, 0.12);
+      --tag-color: #223366;
+      --surprise-bg: rgba(0, 0, 0, 0.05);
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--bg-from), var(--bg-mid), var(--bg-to));
+      transition: background 0.4s;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 2.5rem 3rem;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      color: var(--card-color);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+      transition: background 0.4s, border-color 0.4s, color 0.4s;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e96c6c, #f5a623);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 1.2rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.3rem;
+    }
+
+    .handle {
+      font-size: 0.9rem;
+      color: var(--handle-color);
+      margin-bottom: 1.2rem;
+      transition: color 0.4s;
+    }
+
+    .bio {
+      font-size: 0.97rem;
+      line-height: 1.7;
+      color: var(--bio-color);
+      margin-bottom: 1.8rem;
+      transition: color 0.4s;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      border-radius: 20px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.8rem;
+      color: var(--tag-color);
+      transition: background 0.4s, border-color 0.4s, color 0.4s;
+    }
+
+    .surprise-btn {
+      background: linear-gradient(135deg, #e96c6c, #f5a623);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      width: 100%;
+    }
+
+    .surprise-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(233, 108, 108, 0.4);
+    }
+
+    .surprise-btn:active {
+      transform: translateY(0);
+    }
+
+    .toggle-btn {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.2rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.4s, border-color 0.4s, transform 0.15s;
+      backdrop-filter: blur(8px);
+    }
+
+    .toggle-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .surprise {
+      display: none;
+      margin-top: 1.2rem;
+      padding: 1rem;
+      background: var(--surprise-bg);
+      border-radius: 12px;
+      font-size: 1.1rem;
+      color: #f5d782;
+      animation: pop 0.3s ease;
+      transition: background 0.4s;
+    }
+
+    .surprise.show {
+      display: block;
+    }
+
+    @keyframes pop {
+      0%   { transform: scale(0.8); opacity: 0; }
+      70%  { transform: scale(1.05); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <button class="toggle-btn" id="toggleBtn" title="Toggle dark/light mode">🌙</button>
+  <div class="card">
+    <div class="avatar">👋</div>
+    <h1>Poh Ping</h1>
+    <p class="handle">@pohping</p>
+    <p class="bio">
+      Curious explorer of tech and ideas. Loves building things, breaking things,
+      and occasionally fixing them too. Fuelled by coffee and good questions.
+    </p>
+    <div class="tags">
+      <span class="tag">🚀 Builder</span>
+      <span class="tag">☕ Coffee Lover</span>
+      <span class="tag">💡 Curious Mind</span>
+      <span class="tag">🎯 Problem Solver</span>
+    </div>
+    <button class="surprise-btn" id="surpriseBtn">✨ Show Surprise</button>
+    <div class="surprise" id="surprise">
+      🎉 You found it! The secret is: every great journey starts with a single click. Keep building, Ping!
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('surpriseBtn');
+    const surprise = document.getElementById('surprise');
+    const messages = [
+      "🎉 You found it! The secret is: every great journey starts with a single click. Keep building, Ping!",
+      "🌟 Fun fact: Ping is actually short for 'Phenomenally Incredible Next-Gen' genius.",
+      "🚀 Plot twist: the real treasure was the code we wrote along the way.",
+      "☕ Reminder: you are doing amazing. Now go make yourself a coffee, you've earned it!",
+    ];
+    let index = 0;
+
+    btn.addEventListener('click', () => {
+      surprise.textContent = messages[index % messages.length];
+      surprise.classList.remove('show');
+      void surprise.offsetWidth;
+      surprise.classList.add('show');
+      index++;
+      btn.textContent = index === 1 ? '🔄 Another One?' : '🔄 Keep Going!';
+    });
+
+    const toggleBtn = document.getElementById('toggleBtn');
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      const isLight = document.body.classList.contains('light');
+      toggleBtn.textContent = isLight ? '☀️' : '🌙';
+    });
+  </script>
+</body>
+</html>
